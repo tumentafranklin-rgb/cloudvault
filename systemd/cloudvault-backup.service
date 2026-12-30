@@ -1,0 +1,6 @@
+[Unit]
+Description=CloudVault encrypted backup
+
+[Service]
+Type=oneshot
+ExecStart=%h/cloudvault/scripts/backup.sh
