@@ -1,5 +1,6 @@
 [Unit]
 Description=CloudVault encrypted backup
+OnFailure=cloudvault-alert@%n.service
 
 [Service]
 Type=oneshot

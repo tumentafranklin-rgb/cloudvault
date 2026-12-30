@@ -21,16 +21,18 @@ done
 restic -r "$SITE" dump latest shop.dump |
   docker exec -i "$NAME" pg_restore -U shop -d shop --exit-on-error
 
+# New orders may arrive after the backup, so compare only up to its last order
+last=$(docker exec "$NAME" psql -U shop -d shop -tAc "SELECT coalesce(max(id), 0) FROM orders")
 restored=$(docker exec "$NAME" psql -U shop -d shop -tAc "$FINGERPRINT")
-live=$(docker compose exec -T db psql -U shop -d shop -tAc "$FINGERPRINT")
+live=$(docker compose exec -T db psql -U shop -d shop -tAc "$FINGERPRINT WHERE id <= $last")
 
 echo "Live:     $live"
 echo "Restored: $restored"
 echo "Time:     $(($(date +%s) - started)) seconds"
 
-if [ "$live" = "$restored" ]; then
+if [ "$last" -gt 0 ] && [ "$live" = "$restored" ]; then
   echo "PASS: every order came back from $SITE"
 else
-  echo "FAIL: the backup in $SITE does not match"
+  echo "FAIL: the backup in $SITE is empty or does not match"
   exit 1
 fi

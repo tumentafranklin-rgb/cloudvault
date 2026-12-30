@@ -1,0 +1,6 @@
+[Unit]
+Description=CloudVault alert for %i
+
+[Service]
+Type=oneshot
+ExecStart=%h/cloudvault/scripts/alert.sh %i

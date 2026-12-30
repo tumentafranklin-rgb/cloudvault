@@ -1,0 +1,7 @@
+[Unit]
+Description=CloudVault backup check and restore test
+OnFailure=cloudvault-alert@%n.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/cloudvault/scripts/check.sh
