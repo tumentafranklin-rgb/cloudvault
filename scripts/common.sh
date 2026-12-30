@@ -1,3 +1,4 @@
+# shellcheck shell=bash disable=SC2034
 # Settings shared by every script
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
